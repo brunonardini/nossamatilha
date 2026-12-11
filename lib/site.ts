@@ -22,7 +22,7 @@ export const SHARE_IMAGE = {
   url: '/opengraph-image.jpg',
   width: 1200,
   height: 630,
-  alt: 'Logo da Nossa Matilha ao lado de quatro cães sorridentes de vários portes sentados no gramado da creche.',
+  alt: 'Silvia Matrumoto, CEO da Nossa Matilha, abraçando o Bacon, um labrador caramelo, ao lado do logo e do texto “A rotina que seu cão merece. Hospedagem e creche em Resende/RJ”.',
 } as const;
 
 /**
