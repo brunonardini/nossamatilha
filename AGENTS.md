@@ -151,6 +151,8 @@ A task is not done while any check fails or reports warnings. Fix the root cause
 - `/sitemap.xml` (`app/sitemap.ts`) and `/robots.txt` (`app/robots.ts`) are generated from `lib/site.ts`, which holds the canonical origin (`SITE_URL`, the `www` host) and `INDEXED_PATHS`.
 - Adding, renaming or removing a public page: update `INDEXED_PATHS` in the same change. A page with `robots: { index: false }` stays out of `INDEXED_PATHS`.
 - Never use `disallow` in `robots.ts` to hide a page from search: crawlers must fetch a page to read its `noindex` tag. Use the page's `robots` metadata instead.
+- Every indexable page exports `metadata = pageMetadata({ path, title, description })` (`lib/site.ts`): it sets the canonical URL and the Open Graph preview, image included. A page that writes its own `openGraph` must keep `images: [SHARE_IMAGE]`, or link previews lose the image. Titles and descriptions are unique per page, in pt-BR, and state only facts from `docs/business.md`.
+- The link-preview image is `app/opengraph-image.jpg` (1200×630, no metadata). The home's `LocalBusiness` JSON-LD comes from `lib/structured-data.ts`: keep it in step with `lib/contact.ts` and `docs/business.md`, never add a rating or unconfirmed facts, and serialize it with `serializeJsonLd`.
 - If the production domain changes, update `SITE_URL`.
 - Google Search Console ownership is verified by a DNS TXT record (DNS is managed by Vercel), not in code: do not add a verification meta tag or file.
 

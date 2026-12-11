@@ -4,12 +4,14 @@ import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/home/site-footer';
 import { SiteHeader } from '@/components/home/site-header';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '@/lib/contact';
+import { pageMetadata } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/politica-de-privacidade',
   title: 'Política de Privacidade | Nossa Matilha',
   description:
     'Como a Nossa Matilha, em Resende (RJ), trata os dados pessoais de quem visita o site e de quem fala com a gente pelo WhatsApp, conforme a LGPD.',
-};
+});
 
 /** Date of the last change to this policy (update it with every change). */
 const UPDATED_AT = '28 de novembro de 2026';
