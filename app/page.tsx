@@ -9,7 +9,9 @@ import { Services } from '@/components/home/services';
 import { SiteFooter } from '@/components/home/site-footer';
 import { SiteHeader } from '@/components/home/site-header';
 import { Team } from '@/components/home/team';
+import { getWhatsApp } from '@/lib/contact';
 import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from '@/lib/site';
+import { businessJsonLd, serializeJsonLd } from '@/lib/structured-data';
 
 export const metadata: Metadata = pageMetadata({
   path: '/',
@@ -21,6 +23,12 @@ export const metadata: Metadata = pageMetadata({
 export default function Home(): ReactNode {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(businessJsonLd(getWhatsApp())),
+        }}
+      />
       <SiteHeader />
       <main>
         <Hero />
