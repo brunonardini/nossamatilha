@@ -16,12 +16,14 @@ import {
   TeamChapter,
   WelcomeChapter,
 } from '@/components/boarding-guide/story-chapters';
+import { pageMetadata } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/guia-da-hospedagem',
   title: 'Guia da hospedagem | Nossa Matilha',
   description:
     'Saiba como é a rotina dos cães na Nossa Matilha, em Resende (RJ). Confira as vacinas exigidas, o valor da diária e como reservar ou cancelar a hospedagem.',
-};
+});
 
 /** Interactive boarding guide (replaces the PDF sent to new customers). */
 export default function BoardingGuidePage(): ReactNode {
