@@ -44,6 +44,9 @@ export function HeroMotion({
 
           const split = SplitText.create(q('[data-hero="intro"]'), {
             type: 'words',
+            // The default ('auto') sets aria-label, which is not allowed on a
+            // <p>; 'hidden' keeps a screen-reader copy of the text instead.
+            aria: 'hidden',
           });
           const photo = q('[data-hero="photo"]');
           const bacon = q('[data-hero="bacon"]');
