@@ -146,6 +146,14 @@ A task is not done while any check fails or reports warnings. Fix the root cause
 - Next.js App Router lives in `app/`. Import alias `@/*` maps to the repo root.
 - Generated files are not committed: `.next/`, `next-env.d.ts` (recreated by `next dev`, `next build` and `next typegen`).
 
+## SEO and search indexing
+
+- `/sitemap.xml` (`app/sitemap.ts`) and `/robots.txt` (`app/robots.ts`) are generated from `lib/site.ts`, which holds the canonical origin (`SITE_URL`, the `www` host) and `INDEXED_PATHS`.
+- Adding, renaming or removing a public page: update `INDEXED_PATHS` in the same change. A page with `robots: { index: false }` stays out of `INDEXED_PATHS`.
+- Never use `disallow` in `robots.ts` to hide a page from search: crawlers must fetch a page to read its `noindex` tag. Use the page's `robots` metadata instead.
+- If the production domain changes, update `SITE_URL`.
+- Google Search Console ownership is verified by a DNS TXT record (DNS is managed by Vercel), not in code: do not add a verification meta tag or file.
+
 ## Design system
 
 - The design system has two faces that must always match: [`DESIGN.md`](DESIGN.md) at the repo root (source of truth for agents and skills, in the DESIGN.md format read by `impeccable`) and the web version at `/design-system` (`app/design-system/page.tsx`, the brand's design system for people, not indexed). Tokens are implemented in `app/globals.css`. Read `DESIGN.md` before building UI.
